@@ -120,6 +120,16 @@ if (logo && navLinks.length > 0) {
   });
 }
 
+// Smooth section navigation from internal anchor links (e.g., Services cards)
+document.querySelectorAll('.services-box .icon a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", (e) => {
+    e.preventDefault();
+    const targetHash = anchor.getAttribute("href");
+    const idx = getSectionIndexFromHash(targetHash);
+    navigateToSection(idx, true, false);
+  });
+});
+
 // Sync section with URL hash on initial load and browser back/forward
 window.addEventListener("DOMContentLoaded", () => {
   const initialHash = window.location.hash;

@@ -502,8 +502,10 @@ section.active {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 2rem;
-  height: auto;
-  overflow: visible;
+  height: 45rem;
+  overflow: auto;
+  padding-top: 3.5rem;
+  padding-right: 0.5rem;
 }
 
 .resume-details.skills .resume-item {
@@ -524,7 +526,9 @@ svg {
 
 .resume-details.skills .resume-item span {
   position: absolute;
-  font-size: 1.6rem;
+  font-size: 1.5rem;
+  text-align: center;
+  z-index: 2;
   top: -20%;
   background: var(--white-color);
   color: var(--bg-color);
