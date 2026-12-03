@@ -723,16 +723,26 @@ svg {
 
 .contact-container {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  grid-template-columns: 1fr;
+  max-width: 82rem;
+  margin: 4rem auto 0;
   gap: 3rem;
 }
 
-.contact-me {
-  align-self: center;
+.contact-box {
+  background-color: var(--second-bg-color);
+  padding: 4rem;
+  border-radius: 1.2rem;
+  border: 0.15rem solid rgba(255, 255, 255, 0.08);
+  text-align: center;
 }
 
 .contact-box h2 {
   font-size: 4.5rem;
+}
+
+.contact-box h2 span {
+  color: var(--main-color);
 }
 
 .contact-box p {
@@ -740,84 +750,50 @@ svg {
 }
 
 .contact-box .desc {
-  margin: 1.5rem 0 2.5rem;
+  margin: 1.5rem auto 3rem;
+  max-width: 62rem;
+  line-height: 1.6;
 }
 
-.contact-box:first-child {
-  align-self: center;
-}
-
-.contact-box h2 {
-  font-size: 4.5rem;
-}
-
-.contact-box p {
-  font-size: 1.6rem;
-}
-
-.contact-box .desc {
-  margin: 1.5rem 0 2.5rem;
+.contact-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  text-align: left;
 }
 
 .contact-detail {
   display: flex;
-  margin: 2rem 0;
   align-items: center;
+  padding: 1.6rem 2rem;
+  background-color: var(--bg-color);
+  border-radius: 0.8rem;
+  border: 0.15rem solid rgba(255, 255, 255, 0.06);
+  color: var(--white-color);
+  transition: 0.3s ease;
+}
+
+.contact-detail:hover {
+  border-color: var(--main-color);
+  transform: translateY(-2px);
 }
 
 .contact-detail i {
   font-size: 3rem;
   color: var(--main-color);
   background-color: var(--second-bg-color);
-  padding: 1.6rem;
+  padding: 1.4rem;
   margin-right: 1.5rem;
   border-radius: 0.6rem;
 }
 
 .contact-detail .detail p:first-child {
   color: var(--main-color);
+  font-weight: 600;
 }
 
-.contact-box form {
-  background-color: var(--second-bg-color);
-  padding: 2.5rem 3.5rem 3.5rem;
-  border-radius: 1rem;
-  text-align: center;
-}
-
-.contact-box .heading {
-  font-size: 3.5rem;
-}
-
-.contact-box .field-box {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
-}
-
-.contact-box .field-box input,
-.contact-box .field-box textarea {
-  background-color: var(--bg-color);
-  padding: 1.5rem 2rem;
-  font-size: 1.6rem;
-  color: var(--white-color);
-  border-radius: 0.6rem;
-  border: 0.2rem solid var(--second-bg-color);
-  transition: 0.5s;
-  color: var(--white-color);
-  &:focus {
-    border-color: var(--main-color);
-  }
-}
-.contact-box .field-box textarea {
-  grid-column: 1 / -1;
-  height: 24rem;
-  resize: none;
-}
-
-.contact-box .btn {
-  margin-top: 2rem;
-  cursor: pointer;
+.contact-detail .detail p:last-child {
+  word-break: break-word;
 }
 
 @media screen and (max-width: 1200px) {
@@ -837,7 +813,7 @@ svg {
 }
 
 @media screen and (max-width: 810px) {
-  .field-box {
+  .contact-details-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -900,20 +876,12 @@ svg {
   .portofolio-box:first-child {
     order: 1;
   }
-
-  .contact-box .field-box {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media screen and (max-width: 500px) {
   .home-img .img-box {
     height: 30rem;
     width: 30rem;
-  }
-
-  .contact-box .field-box {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -936,8 +904,8 @@ svg {
     flex-direction: column-reverse;
   }
 
-  .contact-box form {
-    padding: 2.5rem 2rem 3.5rem;
+  .contact-box {
+    padding: 2.5rem 2rem;
   }
 
   .contact-box h2 {
